@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Day 11: Glassmorphism Sidebar</title>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        :root {
+            --glass: rgba(255, 255, 255, 0.1);
+            --blue-glow: rgba(56, 189, 248, 0.2);
+            --text: #f0f9ff;
+            --accent: #38bdf8;
+        }
+
+        body {
+            margin: 0;
+            height: 100vh;
+            background: radial-gradient(circle at top left, #1e3a8a, #0f172a);
+            font-family: 'Inter', sans-serif;
+            display: flex;
+            align-items: center;
+        }
+
+        .sidebar {
+            width: 260px;
+            height: 90vh;
+            margin-left: 20px;
+            background: var(--glass);
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 24px;
+            padding: 24px;
+            color: var(--text);
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .logo {
+            font-weight: 800;
+            font-size: 1.5rem;
+            color: var(--accent);
+            margin-bottom: 30px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .nav-item, .drop-btn {
+            all: unset;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 12px 16px;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: 0.2s ease;
+            font-size: 15px;
+        }
+
+        .nav-item:hover, .drop-btn:hover {
+            background: var(--blue-glow);
+            color: var(--accent);
+        }
+
+        /* Dropdown Styles */
+        .dropdown-content {
+            display: none;
+            flex-direction: column;
+            margin-left: 42px;
+            gap: 4px;
+            border-left: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .dropdown.active .dropdown-content {
+            display: flex;
+            margin-top: 4px;
+            margin-bottom: 8px;
+        }
+
+        .dropdown-content a {
+            text-decoration: none;
+            color: #94a3b8;
+            font-size: 14px;
+            padding: 8px;
+            transition: 0.2s;
+        }
+
+        .dropdown-content a:hover {
+            color: var(--accent);
+        }
+
+        .drop-btn::after {
+            content: '›';
+            margin-left: auto;
+            transition: 0.3s;
+        }
+
+        .dropdown.active .drop-btn::after {
+            transform: rotate(90deg);
+        }
+    </style>
+</head>
+<body>
+
+    <div class="sidebar">
+        <div class="logo"><i data-lucide="zap"></i> CODE100</div>
+        
+        <div class="nav-item"><i data-lucide="home"></i> Home</div>
+        <div class="nav-item"><i data-lucide="layout"></i> Dashboard</div>
+
+        <div class="dropdown">
+            <button class="drop-btn"><i data-lucide="settings"></i> Settings</button>
+            <div class="dropdown-content">
+                <a href="#">Display</a>
+                <a href="#">Appearance</a>
+                <a href="#">Preferences</a>
+            </div>
+        </div>
+
+        <div class="dropdown">
+            <button class="drop-btn"><i data-lucide="plus-circle"></i> Create</button>
+            <div class="dropdown-content">
+                <a href="#">Article</a>
+                <a href="#">Document</a>
+                <a href="#">Video</a>
+                <a href="#">Presentation</a>
+            </div>
+        </div>
+
+        <div class="dropdown">
+            <button class="drop-btn"><i data-lucide="user"></i> Profile</button>
+            <div class="dropdown-content">
+                <a href="#">Avatar</a>
+                <a href="#">Theme</a>
+            </div>
+        </div>
+
+        <div class="nav-item"><i data-lucide="bell"></i> Notifications</div>
+        <div class="nav-item"><i data-lucide="package"></i> Products</div>
+        <div class="nav-item"><i data-lucide="credit-card"></i> Account</div>
+    </div>
+
+    <script>
+        // ES6 logic
+        const init = () => {
+            lucide.createIcons();
+            
+            const dropdowns = document.querySelectorAll('.dropdown');
+
+            dropdowns.forEach(dd => {
+                const btn = dd.querySelector('.drop-btn');
+                btn.onclick = () => {
+                    // Close others
+                    dropdowns.forEach(other => {
+                        if(other !== dd) other.classList.remove('active');
+                    });
+                    // Toggle current
+                    dd.classList.toggle('active');
+                };
+            });
+        };
+
+        window.onload = init;
+    </script>
+</body>
+</html>
